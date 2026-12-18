@@ -72,7 +72,12 @@ class StructuredCmsSeeder extends Seeder
                     $media[$entry['key']]->variants()->firstOrCreate(['name' => $v['name']], $v);
                 }
             }
+            // Ordre d'affichage de l'accueil : activités et actualités avant les piliers.
+            $homeOrder = ['hero', 'chiffres-cles', 'organisation', 'activites', 'actualites', 'piliers', 'impact', 'temoignages', 'partenariat', 'ressources', 'soutenir', 'contact'];
             foreach ($data['sections'] as $order => $entry) {
+                if ($entry['page'] === 'index' && ($position = array_search($entry['key'], $homeOrder, true)) !== false) {
+                    $order = $position;
+                }
                 $p = CmsPage::where('key', $entry['page'])->firstOrFail();
                 $fields = [];
                 foreach ($entry['fields'] as $key => $parts) {

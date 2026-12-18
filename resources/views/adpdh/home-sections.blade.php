@@ -19,10 +19,13 @@
 
     @php
         $items = $section->contents->filter(fn($item) => $item->is_visible && !$item->is_demo);
-        if (in_array($section->key, ['activites', 'actualites'])) {
+        if ($section->key === 'activites') {
+            // Les 4 dernières activités publiées, les plus récentes en premier.
+            $items = $homeActivities ?? collect();
+        } elseif ($section->key === 'actualites') {
             $items = $items
                 ->sortByDesc(fn($item) => $item->created_at?->format('Y-m-d H:i:s') . sprintf('%020d', $item->id))
-                ->take($section->key === 'activites' ? 3 : 4);
+                ->take(4);
         }
     @endphp
     @if ($section->key === 'impact')
@@ -100,6 +103,26 @@
                                         {{ $item->indicator->currentValue->period_label ?? 'Date de référence à préciser' }}</small>
                                 </div>
                             @endif
+                        @elseif($item instanceof \App\Models\Project)
+                            @php($activityUrl = route('activities.show', $item->slug))
+                            <article class="home-activity-card">
+                                @if ($item->cover?->publicUrl())
+                                    <figure class="editorial-photo"><a href="{{ $activityUrl }}" tabindex="-1"
+                                            aria-hidden="true"><img src="{{ $item->cover->publicUrl() }}"
+                                                alt="{{ $item->cover->alt ?: $item->title }}" loading="lazy"
+                                                width="{{ $item->cover->width }}" height="{{ $item->cover->height }}"></a>
+                                    </figure>
+                                @endif
+                                <div class="home-item-copy">
+                                    <p class="tag">{{ collect([['ongoing' => 'En cours', 'completed' => 'Achevée', 'planned' => 'À venir'][$item->activity_status] ?? $item->activity_status, $item->location])->filter()->implode(' · ') }}</p>
+                                    <h3>{{ $item->title }}</h3>
+                                    @if ($item->description)
+                                        <p>{{ \Illuminate\Support\Str::limit($item->description, 180) }}</p>
+                                    @endif
+                                    <a class="text-link" href="{{ $activityUrl }}">Découvrir l’activité <span
+                                            aria-hidden="true">→</span></a>
+                                </div>
+                            </article>
                         @elseif($section->key === 'temoignages')
                             <figure class="quote-card">
                                 <h3>{{ $item->title }}</h3>
