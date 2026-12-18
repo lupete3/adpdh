@@ -50,6 +50,6 @@ class MediaLibraryController extends Controller
 
     private function item(MediaAsset $asset): array
     {
-        return ['id' => $asset->id, 'name' => $asset->name, 'url' => $asset->publicUrl(), 'width' => $asset->width, 'height' => $asset->height];
+        return ['id' => $asset->id, 'name' => $asset->name, 'alt' => $asset->alt, 'url' => $asset->publicUrl(), 'width' => $asset->width, 'height' => $asset->height];
     }
 }

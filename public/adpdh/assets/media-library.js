@@ -18,6 +18,12 @@
   }
   function choose(item) {
     if (!picker?.isConnected) return;
+    if (picker.hasAttribute('data-media-insert')) {
+      // Rich text editors receive the chosen image instead of a form value.
+      dialog().close();
+      picker.dispatchEvent(new CustomEvent('media-chosen', {detail: item}));
+      return;
+    }
     const multiple = picker.dataset.multiple === '1';
     const values = picker.querySelector('[data-media-values]');
     const preview = picker.querySelector('[data-media-preview]');
@@ -93,7 +99,7 @@
     if (event.target.id === 'library-picker-search' && event.key === 'Enter') { event.preventDefault(); search(); }
   });
   document.addEventListener('close', event => {
-    if (event.target.id === 'media-library-dialog') { ++requestId; opener?.focus(); }
+    if (event.target.id === 'media-library-dialog') { ++requestId; picker?.dispatchEvent(new CustomEvent('media-closed')); opener?.focus(); }
   }, true);
   document.addEventListener('change', async event => {
     if (event.target.id !== 'library-picker-upload' || !event.target.files.length) return;
