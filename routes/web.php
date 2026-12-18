@@ -113,24 +113,29 @@ Route::get('/qui-sommes-nous', [\App\Http\Controllers\CmsAboutController::class,
 Route::redirect('/qui-sommes-nous.html', '/qui-sommes-nous', 301);
 Route::redirect('/adpdh/qui-sommes-nous.html', '/qui-sommes-nous', 301);
 
-// Section Pages
-Route::get('/about', \App\Livewire\AboutPage::class)->name('about');
-Route::get('/features', \App\Livewire\FeaturesPage::class)->name('features');
-Route::get('/achievements', \App\Livewire\AchievementsPage::class)->name('achievements');
-Route::get('/team', \App\Livewire\TeamPage::class)->name('team');
-Route::get('/blog', \App\Livewire\PostsPage::class)->name('blog');
+// Anciennes pages du modèle de départ : redirigées vers les pages ADPDH équivalentes.
+// Les noms de routes sont conservés pour les vues héritées qui les utilisent encore.
+Route::get('/about', fn () => redirect()->route('organization', [], 301))->name('about');
+Route::get('/features', fn () => redirect()->route('work', [], 301))->name('features');
+Route::get('/achievements', fn () => redirect()->route('success', [], 301))->name('achievements');
+Route::get('/team', fn () => redirect()->to(route('organization').'#equipe', 301))->name('team');
+Route::get('/blog', fn () => redirect()->route('news', [], 301))->name('blog');
 Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->name('contact.send');
 Route::redirect('/contact.html', '/contact', 301);
 Route::redirect('/adpdh/contact.html', '/contact', 301);
 Route::get('/publications/{category?}', fn (?string $category = null) => redirect()->route('resources', $category ? ['category' => $category] : [], 301))->name('publications');
-Route::get('/careers', \App\Livewire\CareersPage::class)->name('careers');
+Route::get('/careers', fn () => redirect()->route('contact', [], 301))->name('careers');
 Volt::route('/galerie', 'gallery-page')->name('gallery');
 
 
 // Detail Pages
-Route::get('/blog/{id}', \App\Livewire\BlogDetail::class)->name('blog.detail');
-Route::get('/achievements/{id}', \App\Livewire\AchievementDetail::class)->name('achievement.detail');
+Route::get('/blog/{id}', function (string $id) {
+    $post = \App\Models\Post::publiclyVisible()->whereKey($id)->firstOrFail();
+
+    return redirect()->route('news.show', $post->slug, 301);
+})->name('blog.detail');
+Route::get('/achievements/{id}', fn () => redirect()->route('success', [], 301))->name('achievement.detail');
 
 Volt::route('dashboard', 'admin.dashboard')
     ->middleware(['auth', 'verified', \App\Http\Middleware\EnsureAdministrator::class])
