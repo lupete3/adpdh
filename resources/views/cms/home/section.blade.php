@@ -17,6 +17,10 @@
 
 @if(request('tab')==='titles')
 @include('cms.home.presentation')
+@elseif($section->key === 'actualites')
+<div class="alert alert-info">Cette section affiche automatiquement les 4 dernières actualités publiées, les plus récentes en premier. Pour en ajouter ou en modifier, passez par <a href="{{ route('admin.cms.news') }}">Actualités</a>. Seuls le titre et la présentation de la section se règlent ici, dans l’onglet « Titres et sous-titres ».</div>
+@elseif($section->key === 'activites')
+<div class="alert alert-info">Cette section affiche automatiquement les 4 dernières activités publiées, les plus récentes en premier. Pour en ajouter ou en modifier, passez par <a href="{{ route('admin.cms.activities') }}">Activités</a>. Seuls le titre et la présentation de la section se règlent ici, dans l’onglet « Titres et sous-titres ».</div>
 @else
 
 

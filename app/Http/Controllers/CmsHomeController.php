@@ -24,6 +24,7 @@ class CmsHomeController extends Controller
 
         return ['page' => $page, 'sections' => $page->sections()->with(['media','contents.media','contents.indicator.currentValue'])->orderBy('sort_order')->orderBy('id')->get(),
             'homeActivities' => Project::publiclyVisible()->with('cover')->orderByRaw('COALESCE(published_at, created_at) DESC')->orderByDesc('id')->take(4)->get(),
+            'homeNews' => Post::publiclyVisible()->with('cover')->latest('published_at')->latest('id')->take(4)->get(),
             'pillars' => Pillar::with('axes')->orderBy('sort_order')->get(),
             'activities' => Project::publiclyVisible()->with('cover')->orderBy('sort_order')->get(),
             'indicators' => Indicator::with('currentValue')->where('is_visible', true)->orderBy('sort_order')->get(),
