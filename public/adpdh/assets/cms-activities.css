@@ -13,3 +13,15 @@
 .news-article .article-body a { text-decoration: underline; }
 .news-article .article-body blockquote { margin-inline: 0; padding-inline: 24px; border-left: 4px solid var(--green); }
 .news-article .activity-back { display: block; margin-bottom: 60px; }
+
+/* Rich text produced by the admin editor (alignment, indentation, colours, inline images). */
+:is(.activity-prose, .article-body) .ql-align-center { text-align: center; }
+:is(.activity-prose, .article-body) .ql-align-right { text-align: right; }
+:is(.activity-prose, .article-body) .ql-align-justify { text-align: justify; hyphens: auto; }
+:is(.activity-prose, .article-body) .ql-indent-1 { padding-left: 3em; }
+:is(.activity-prose, .article-body) .ql-indent-2 { padding-left: 6em; }
+:is(.activity-prose, .article-body) .ql-indent-3 { padding-left: 9em; }
+:is(.activity-prose, .article-body) :is(.ql-indent-4, .ql-indent-5, .ql-indent-6, .ql-indent-7, .ql-indent-8) { padding-left: 12em; }
+:is(.activity-prose, .article-body) h4 { font-size: 1.25rem; margin: 26px 0 12px; line-height: 1.35; }
+:is(.activity-prose, .article-body) img { display: inline-block; max-width: 100%; height: auto; border-radius: 6px; margin: 12px 0; vertical-align: middle; }
+@media (max-width: 640px) { :is(.activity-prose, .article-body) [class*="ql-indent-"] { padding-left: 1.5em; } }

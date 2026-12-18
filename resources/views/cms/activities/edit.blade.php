@@ -14,7 +14,7 @@
 
 <x-media-picker name="cover_media_id" :value="old('cover_media_id', $activity->cover_media_id)" label="Image de couverture" />
 <label class="form-label" for="content">Description détaillée</label>
-<p class="text-muted">Mettez en forme votre article avec les titres, listes et liens. Ajoutez ses photos dans la galerie ci-dessous.</p>
+<p class="text-muted">Mettez en forme votre article : titres, alignement et justification, couleurs, listes, liens. Le bouton image insère une photo de la médiathèque à l’endroit du curseur ; la galerie ci-dessous reste disponible pour les autres photos.</p>
 <textarea id="content" name="content" rows="12" class="form-control">{{ old('content', $editorContent) }}</textarea>
 <div id="activity-editor" hidden></div>
 @if(!$activity->content && $activity->exists)<p class="text-muted mt-2">Sans description détaillée, les objectifs et étapes déjà enregistrés restent affichés.</p>@endif
