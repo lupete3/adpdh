@@ -28,3 +28,18 @@ test('only administrators can update donation copy and bank details with validat
     $this->get(route('admin.cms.titles.edit', $page))->assertRedirect(route('admin.cms.donation'));
     $this->get(route('admin.cms.preview', $page))->assertOk()->assertSee($data['heading']);
 });
+
+test('administrators can replace the donation image, its alternative text and its caption', function () {
+    \Illuminate\Support\Facades\Storage::fake('public');
+    $this->get(route('donation'))->assertOk()->assertSee('workshop-1200.webp')->assertSee('Image d’illustration générée par IA');
+    $admin = User::factory()->create(['is_admin' => true]);
+    $asset = app(\App\Services\MediaLibrary::class)->upload(\Illuminate\Http\UploadedFile::fake()->image('don.jpg', 1200, 900), $admin->id);
+    $data = array_merge(CmsDonationController::DEFAULTS, ['image_media_id' => $asset->id, 'image_alt' => 'Une bénéficiaire à son atelier', 'image_caption' => '']);
+    $this->actingAs($admin)->get(route('admin.cms.donation'))->assertOk()->assertSee('Image de la page');
+    $this->put(route('admin.cms.donation.update'), $data)->assertSessionHasNoErrors();
+    $this->get(route('donation'))->assertOk()->assertSee($asset->publicUrl())->assertSee('Une bénéficiaire à son atelier')->assertDontSee('workshop-1200.webp')->assertDontSee('<figcaption>', false);
+    expect(app(\App\Services\MediaLibrary::class)->usages($asset))->toContain('Image de la page de don');
+    $this->put(route('admin.cms.donation.update'), array_merge($data, ['image_media_id' => '', 'image_caption' => 'Photo ADPDH']))->assertSessionHasNoErrors();
+    $this->get(route('donation'))->assertOk()->assertSee('workshop-1200.webp')->assertSee('<figcaption>Photo ADPDH</figcaption>', false);
+    $this->put(route('admin.cms.donation.update'), array_merge($data, ['image_media_id' => 999999]))->assertSessionHasErrors('image_media_id');
+});

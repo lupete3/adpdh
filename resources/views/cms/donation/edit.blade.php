@@ -9,6 +9,14 @@
     'Instructions de don' => ['bank_eyebrow', 'bank_title', 'bank_intro', 'bank_label', 'account_name_label', 'account_number_label', 'contact_text', 'contact_label', 'notice'],
     'Questions fréquentes' => ['faq_title', 'question_1', 'answer_1', 'question_2', 'answer_2', 'partnership_label', 'question_3', 'answer_3', 'impact_label'],
 ] as $heading => $keys)
+@if($loop->index === 2)
+<section class="card card-body mb-4"><h2 class="h5 mb-3">Image de la page</h2>
+<p class="text-muted">Sans image choisie, l’illustration par défaut du site est affichée.</p>
+<x-media-picker name="image_media_id" :value="old('image_media_id', $image?->id)" label="Image affichée à côté des coordonnées bancaires" :current-url="$image ? null : asset('adpdh/assets/workshop-640.webp')" />
+<div class="mb-3"><label class="form-label" for="image_alt">Texte alternatif (description de l’image pour les lecteurs d’écran)</label><input id="image_alt" name="image_alt" class="form-control" value="{{ old('image_alt', $copy['image_alt']) }}" maxlength="255" required></div>
+<div class="mb-3"><label class="form-label" for="image_caption">Légende sous l’image (laisser vide pour ne rien afficher)</label><input id="image_caption" name="image_caption" class="form-control" value="{{ old('image_caption', $copy['image_caption']) }}" maxlength="255"></div>
+</section>
+@endif
 <section class="card card-body mb-4"><h2 class="h5 mb-3">{{ $heading }}</h2>
 @foreach($keys as $key)<div class="mb-3"><label class="form-label" for="{{ $key }}">{{ $labels[$key] }}</label>
 @if(in_array($key, ['introduction', 'purpose_text', 'bank_intro', 'contact_text', 'notice', 'answer_1', 'answer_2', 'answer_3']))

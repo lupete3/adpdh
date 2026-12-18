@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\CmsPage;
+use App\Models\MediaAsset;
+use App\Services\MediaLibrary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -43,6 +45,11 @@ class CmsDonationController extends Controller
         'email_subject' => 'Soutenir ADPDH par un don',
     ];
 
+    public const IMAGE_DEFAULTS = [
+        'image_alt' => 'Illustration : des entrepreneures dans un atelier de couture',
+        'image_caption' => 'Image d’illustration générée par IA',
+    ];
+
     public const LABELS = [
         'page_title' => 'Titre de la page',
         'eyebrow' => 'Surtitre',
@@ -81,9 +88,14 @@ class CmsDonationController extends Controller
     private function data(): array
     {
         $settings = DB::table('settings')->where('key', 'like', 'adpdh.%')->pluck('value', 'key');
-        $copy = collect(self::DEFAULTS)->map(fn ($value, $key) => $settings['adpdh.donation.'.$key] ?? $value);
+        $copy = collect(self::DEFAULTS + self::IMAGE_DEFAULTS)->map(fn ($value, $key) => $settings['adpdh.donation.'.$key] ?? $value);
+        $imageId = $settings['adpdh.donation.image_media_id'] ?? null;
+        $image = $imageId ? MediaAsset::find($imageId) : null;
+        if ($image && ($image->kind !== 'image' || ! $image->isPubliclyAvailable())) {
+            $image = null;
+        }
 
-        return compact('settings', 'copy');
+        return compact('settings', 'copy', 'image');
     }
 
     public function show()
@@ -105,10 +117,20 @@ class CmsDonationController extends Controller
         $rules['phone'] = ['required', 'string', 'max:60', 'regex:/^[+0-9(). \-]+$/'];
         $rules['account_number'] = ['required', 'string', 'max:100', 'regex:/^[A-Za-z0-9 .\/-]+$/'];
         $rules['bank'] = $rules['account_name'] = 'required|string|max:255';
+        $rules['image_alt'] = 'nullable|string|max:255';
+        $rules['image_caption'] = 'nullable|string|max:255';
+        $rules['image_media_id'] = 'nullable|integer';
+        $rules['image_upload'] = 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120';
         $data = $request->validate($rules);
+        unset($data['image_upload']);
+        $current = DB::table('settings')->where('key', 'adpdh.donation.image_media_id')->value('value');
+        $imageId = app(MediaLibrary::class)->selection($request, 'image_media_id', 'image_upload', $current ? (int) $current : null);
+        $data['image_media_id'] = $imageId ? (string) $imageId : '';
+        $data['image_caption'] = trim((string) ($data['image_caption'] ?? ''));
+        $data['image_alt'] = trim((string) ($data['image_alt'] ?? '')) ?: self::IMAGE_DEFAULTS['image_alt'];
         DB::transaction(function () use ($data) {
             foreach ($data as $key => $value) {
-                DB::table('settings')->updateOrInsert(['key' => 'adpdh.donation.'.$key], ['value' => $value, 'updated_at' => now()]);
+                DB::table('settings')->updateOrInsert(['key' => 'adpdh.donation.'.$key], ['value' => (string) $value, 'updated_at' => now()]);
             }
         });
 

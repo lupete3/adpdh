@@ -112,6 +112,7 @@ class MediaLibrary
             }
         }
         foreach (DB::table('settings')->whereIn('value', $paths)->pluck('key') as $key) $usages[] = 'Réglage : '.$key;
+        if (DB::table('settings')->where('key', 'adpdh.donation.image_media_id')->where('value', (string) $asset->id)->exists()) $usages[] = 'Image de la page de don';
         // Preserve media needed by the existing content revision history.
         foreach (DB::table('content_revisions')->select('id', 'snapshot')->cursor() as $revision) {
             $snapshot = json_decode($revision->snapshot, true) ?? [];
