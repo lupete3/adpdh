@@ -49,7 +49,7 @@ test('admin updates impact and shared titles on the home page', function () {
 
 test('home limits collections and renders all visible testimonials', function () {
     $page = CmsPage::where('key', 'index')->firstOrFail();
-    foreach (['actualites' => 4, 'temoignages' => 6] as $key => $limit) {
+    foreach (['temoignages' => 6] as $key => $limit) {
         $section = $page->sections()->where('key', $key)->firstOrFail();
         $section->update(['is_visible' => true]);
         $section->contents()->delete();
@@ -60,7 +60,7 @@ test('home limits collections and renders all visible testimonials', function ()
         $section->contents()->create(['key' => 'demo-'.$key, 'title' => 'demo-'.$key, 'is_visible' => true, 'is_demo' => true]);
     }
     $response = $this->get('/')->assertOk();
-    foreach (['actualites' => 4, 'temoignages' => 6] as $key => $limit) {
+    foreach (['temoignages' => 6] as $key => $limit) {
         foreach (range(1, 6) as $n) {
             if ($n > 6 - $limit) {
                 $response->assertSee('check-'.$key.'-'.$n);
@@ -91,4 +91,28 @@ test('home shows the four latest published activities, newest first, before the 
         ->assertSeeInOrder(['activite-check-6', 'activite-check-5', 'activite-check-4', 'activite-check-3'])
         ->assertDontSee('activite-check-2')->assertDontSee('activite-check-1')->assertDontSee('activite-brouillon');
     $response->assertSeeInOrder(['id="activites"', 'id="actualites"', 'id="piliers"'], false);
+});
+
+test('home news section shows the four latest published news, not hand-written cards', function () {
+    $page = CmsPage::where('key', 'index')->firstOrFail();
+    $section = $page->sections()->where('key', 'actualites')->firstOrFail();
+    $section->update(['is_visible' => true]);
+    $section->contents()->create(['key' => 'carte-manuelle', 'title' => 'carte-manuelle', 'is_visible' => true, 'is_demo' => false]);
+    \App\Models\Post::query()->delete();
+    $user = User::factory()->create();
+    foreach (range(1, 6) as $n) {
+        \App\Models\Post::create(['user_id' => $user->id, 'title' => 'actu-check-'.$n, 'slug' => 'actu-check-'.$n, 'cms_key' => 'actu-'.$n,
+            'excerpt' => 'Résumé '.$n, 'content' => '<p>x</p>', 'category' => 'Terrain', 'status' => 'published', 'published_at' => now()->subDays(10 - $n)]);
+    }
+    foreach (['brouillon' => ['status' => 'draft'], 'future' => ['published_at' => now()->addDay()], 'demo' => ['is_demo' => true]] as $key => $changes) {
+        \App\Models\Post::create(array_merge(['user_id' => $user->id, 'title' => 'actu-'.$key, 'slug' => 'actu-'.$key, 'cms_key' => 'actu-'.$key,
+            'content' => '<p>x</p>', 'category' => 'Terrain', 'status' => 'published', 'published_at' => now()->subDay()], $changes));
+    }
+
+    $this->get('/')->assertOk()
+        ->assertSeeInOrder(['id="actualites"', 'actu-check-6', 'actu-check-5', 'actu-check-4', 'actu-check-3'], false)
+        ->assertSee(route('news.show', 'actu-check-6'), false)
+        ->assertDontSee('actu-check-2')->assertDontSee('actu-check-1')
+        ->assertDontSee('actu-brouillon')->assertDontSee('actu-future')->assertDontSee('actu-demo')
+        ->assertDontSee('carte-manuelle');
 });

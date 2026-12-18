@@ -23,9 +23,8 @@
             // Les 4 dernières activités publiées, les plus récentes en premier.
             $items = $homeActivities ?? collect();
         } elseif ($section->key === 'actualites') {
-            $items = $items
-                ->sortByDesc(fn($item) => $item->created_at?->format('Y-m-d H:i:s') . sprintf('%020d', $item->id))
-                ->take(4);
+            // Les 4 dernières actualités publiées (/admin/cms/news), les plus récentes en premier.
+            $items = $homeNews ?? collect();
         }
     @endphp
     @if ($section->key === 'impact')
@@ -120,6 +119,26 @@
                                         <p>{{ \Illuminate\Support\Str::limit($item->description, 180) }}</p>
                                     @endif
                                     <a class="text-link" href="{{ $activityUrl }}">Découvrir l’activité <span
+                                            aria-hidden="true">→</span></a>
+                                </div>
+                            </article>
+                        @elseif($item instanceof \App\Models\Post)
+                            @php($newsUrl = route('news.show', $item->slug))
+                            <article class="news-preview">
+                                @if ($item->cover?->publicUrl())
+                                    <figure class="editorial-photo"><a href="{{ $newsUrl }}" tabindex="-1"
+                                            aria-hidden="true"><img src="{{ $item->cover->publicUrl() }}"
+                                                alt="{{ $item->cover->alt ?: $item->title }}" loading="lazy"
+                                                @if ($item->cover->width && $item->cover->height) width="{{ $item->cover->width }}" height="{{ $item->cover->height }}" @endif></a>
+                                    </figure>
+                                @endif
+                                <div class="home-item-copy news-copy">
+                                    <p class="tag">{{ collect([$item->category, $item->published_at?->format('d/m/Y')])->filter()->implode(' · ') }}</p>
+                                    <h3>{{ $item->title }}</h3>
+                                    @if ($item->excerpt)
+                                        <p>{{ \Illuminate\Support\Str::limit($item->excerpt, 180) }}</p>
+                                    @endif
+                                    <a class="text-link" href="{{ $newsUrl }}">Lire l’actualité <span
                                             aria-hidden="true">→</span></a>
                                 </div>
                             </article>
