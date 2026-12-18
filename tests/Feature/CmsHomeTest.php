@@ -49,7 +49,7 @@ test('admin updates impact and shared titles on the home page', function () {
 
 test('home limits collections and renders all visible testimonials', function () {
     $page = CmsPage::where('key', 'index')->firstOrFail();
-    foreach (['activites' => 3, 'actualites' => 4, 'temoignages' => 6] as $key => $limit) {
+    foreach (['actualites' => 4, 'temoignages' => 6] as $key => $limit) {
         $section = $page->sections()->where('key', $key)->firstOrFail();
         $section->update(['is_visible' => true]);
         $section->contents()->delete();
@@ -60,7 +60,7 @@ test('home limits collections and renders all visible testimonials', function ()
         $section->contents()->create(['key' => 'demo-'.$key, 'title' => 'demo-'.$key, 'is_visible' => true, 'is_demo' => true]);
     }
     $response = $this->get('/')->assertOk();
-    foreach (['activites' => 3, 'actualites' => 4, 'temoignages' => 6] as $key => $limit) {
+    foreach (['actualites' => 4, 'temoignages' => 6] as $key => $limit) {
         foreach (range(1, 6) as $n) {
             if ($n > 6 - $limit) {
                 $response->assertSee('check-'.$key.'-'.$n);
@@ -71,4 +71,24 @@ test('home limits collections and renders all visible testimonials', function ()
         $response->assertDontSee('hidden-'.$key)->assertDontSee('demo-'.$key);
     }
     $response->assertSee('data-testimonial-carousel', false)->assertSee('data-next', false);
+});
+
+test('home shows the four latest published activities, newest first, before the pillars', function () {
+    \App\Models\Project::query()->delete();
+    foreach (range(1, 6) as $n) {
+        \App\Models\Project::create([
+            'title' => 'activite-check-'.$n, 'slug' => 'activite-check-'.$n, 'cms_key' => 'check-'.$n,
+            'publication_state' => 'published', 'is_demo' => false, 'activity_status' => 'ongoing',
+            'sort_order' => 7 - $n, 'published_at' => now()->subDays(10 - $n),
+        ]);
+    }
+    \App\Models\Project::create([
+        'title' => 'activite-brouillon', 'slug' => 'activite-brouillon', 'cms_key' => 'draft',
+        'publication_state' => 'draft', 'is_demo' => false, 'published_at' => now(),
+    ]);
+
+    $response = $this->get('/')->assertOk()
+        ->assertSeeInOrder(['activite-check-6', 'activite-check-5', 'activite-check-4', 'activite-check-3'])
+        ->assertDontSee('activite-check-2')->assertDontSee('activite-check-1')->assertDontSee('activite-brouillon');
+    $response->assertSeeInOrder(['id="activites"', 'id="actualites"', 'id="piliers"'], false);
 });
