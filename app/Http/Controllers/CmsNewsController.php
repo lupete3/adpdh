@@ -74,7 +74,7 @@ class CmsNewsController extends Controller
             'revision' => $post ? 'required|string' : 'nullable|string',
             'title' => 'required|string|max:255', 'excerpt' => 'required|string|max:2000',
             'content' => 'required|string|max:100000', 'category' => 'required|string|max:255',
-            'status' => 'required|in:draft,published', 'published_at' => 'required|date',
+            'status' => 'required|in:draft,published', 'published_at' => 'required|date', 'author_name' => 'nullable|string|max:120',
             'cover' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120', 'remove_cover' => 'nullable|boolean',
         ]);
         $content = ActivityHtml::clean($data['content']);
@@ -94,7 +94,7 @@ class CmsNewsController extends Controller
                 if ($post && ! hash_equals(self::revision($record), $data['revision'])) {
                     throw ValidationException::withMessages(['revision' => 'Cette actualité a changé. Rechargez sa fiche avant de réessayer.']);
                 }
-                $record->fill(collect($data)->only(['title', 'excerpt', 'category', 'status', 'published_at'])->all());
+                $record->fill(collect($data)->only(['title', 'excerpt', 'author_name', 'category', 'status', 'published_at'])->all());
                 $record->content = $content;
                 $record->cover_media_id = $coverId;
                 $record->save();

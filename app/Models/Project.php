@@ -20,7 +20,7 @@ class Project extends Model
         'content',
         'image',
         'url',
-        'cms_key','activity_status','publication_state','is_demo','objective','audience','location','period_label','start_year','end_year','results_note','source_note','body','sort_order','cover_media_id','gallery_id','content_category_id',
+        'cms_key','author_name','activity_status','publication_state','is_demo','objective','audience','location','period_label','start_year','end_year','results_note','source_note','body','sort_order','cover_media_id','gallery_id','content_category_id',
     ];
  protected $casts = ['body'=>'array','is_demo'=>'boolean','published_at'=>'datetime'];
  public function axes(){return $this->belongsToMany(InterventionAxis::class,'activity_axis');}

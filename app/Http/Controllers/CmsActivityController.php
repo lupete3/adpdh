@@ -103,7 +103,7 @@ class CmsActivityController extends Controller
         $data = $request->validate([
             'revision' => $activity ? 'required|string' : 'nullable|string',
             'title' => 'required|string|max:255', 'description' => 'required|string|max:2000',
-            'content' => 'nullable|string|max:100000', 'location' => 'nullable|string|max:255',
+            'content' => 'nullable|string|max:100000', 'location' => 'nullable|string|max:255', 'author_name' => 'nullable|string|max:120',
             'category' => 'nullable|string|max:255', 'period_label' => 'nullable|string|max:255',
             'activity_status' => 'required|in:ongoing,completed,planned',
             'publication_state' => 'required|in:draft,published', 'published_at' => 'required|date',
@@ -128,7 +128,7 @@ class CmsActivityController extends Controller
                 if ($activity && ! hash_equals(self::revision($record), $data['revision'])) {
                     throw ValidationException::withMessages(['revision' => 'Cette activité a changé. Rechargez sa fiche avant de réessayer.']);
                 }
-                $record->fill(collect($data)->only(['title', 'description', 'location', 'category', 'period_label', 'activity_status', 'publication_state', 'published_at'])->all());
+                $record->fill(collect($data)->only(['title', 'description', 'author_name', 'location', 'category', 'period_label', 'activity_status', 'publication_state', 'published_at'])->all());
                 $record->content = ActivityHtml::clean($data['content'] ?? '');
                 $record->cover_media_id = $coverId;
                 // Each activity owns its gallery; reject foreign IDs rather than editing another article.
