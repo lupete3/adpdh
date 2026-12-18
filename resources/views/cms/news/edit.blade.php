@@ -7,6 +7,7 @@
 @csrf
 @if($post->exists) @method('PUT')<input type="hidden" name="revision" value="{{ old('revision', \App\Http\Controllers\CmsNewsController::revision($post)) }}">@endif
 <label class="form-label" for="title">Titre de l’actualité</label><input class="form-control mb-3" id="title" name="title" value="{{ old('title', $post->title) }}" maxlength="255" required>
+@include('cms.partials.author-field', ['record' => $post])
 <label class="form-label" for="excerpt">Résumé (affiché sur les cartes)</label><textarea class="form-control mb-3" id="excerpt" name="excerpt" rows="3" maxlength="2000" required>{{ old('excerpt', $post->excerpt) }}</textarea>
 <div class="row">
 <div class="col-md-4 mb-3"><label class="form-label" for="category">Thématique</label><input class="form-control" id="category" name="category" value="{{ old('category', $post->category) }}" maxlength="255" required></div>
