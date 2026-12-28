@@ -21,7 +21,7 @@ new class extends Component {
             <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h6 mb-0">{{ $card['label'] }}</h2><i class="bx {{ $card['icon'] }} text-primary fs-3" aria-hidden="true"></i></div>
             <p class="display-6 fw-semibold mb-2">{{ number_format($card['count'], 0, ',', ' ') }}</p>
             <p class="text-muted small mb-3">{{ $card['detail'] }}</p>
-            <a class="stretched-link" href="{{ route($card['route']) }}">Gérer <span class="visually-hidden">{{ $card['label'] }}</span> →</a>
+            <a class="stretched-link" href="{{ route($card['route']) }}">Gérer <span class="visually-hidden">{{ $card['label'] }}</span> <x-icon name="arrow-right" /></a>
         </div></div></div>
         @endforeach
     </div>
@@ -40,7 +40,7 @@ new class extends Component {
         </ul></section></div>
         @endforeach
     </div>
-    <section class="card"><div class="card-header d-flex flex-wrap justify-content-between gap-2"><h2 class="h5 mb-0">Chiffres d’impact publiés</h2><a href="{{ route('admin.cms.impact') }}">Gérer les résultats →</a></div><div class="card-body"><div class="row g-4">
+    <section class="card"><div class="card-header d-flex flex-wrap justify-content-between gap-2"><h2 class="h5 mb-0">Chiffres d’impact publiés</h2><a href="{{ route('admin.cms.impact') }}">Gérer les résultats <x-icon name="arrow-right" /></a></div><div class="card-body"><div class="row g-4">
         @forelse($indicators as $indicator)<div class="col-md-6 col-xl-4"><h3 class="h6">{{ $indicator->title }}</h3><p class="h3 text-primary">{{ number_format((float) $indicator->currentValue->value, $indicator->unit === 'percent' ? 1 : 0, ',', ' ') }}{{ $indicator->unit === 'percent' ? ' %' : '' }}</p>@if($indicator->currentValue->period_label)<p class="small text-muted mb-0">{{ $indicator->currentValue->period_label }}</p>@endif</div>
         @empty<p class="text-muted mb-0">Aucun indicateur publié avec une valeur pour le moment.</p>@endforelse
     </div></div></section>

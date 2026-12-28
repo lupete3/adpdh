@@ -1,6 +1,6 @@
 <x-layouts.app>
 <h1 class="h3">Accueil</h1><p>Modifiez une section, enregistrez-la puis consultez le résultat. Les changements enregistrés sont immédiatement visibles sur le site.</p>
-<a class="btn btn-outline-primary mb-3" href="{{ route('home') }}" target="_blank" rel="noopener">Voir l’accueil ↗</a>
+<a class="btn btn-outline-primary mb-3" href="{{ route('home') }}" target="_blank" rel="noopener">Voir l’accueil <x-icon name="arrow-up-right" /></a>
 @if(session('status'))<div class="alert alert-success" role="status">{{ session('status') }}</div>
 @endif
 

@@ -1,1 +1,1 @@
-@foreach($section->buttons ?? [] as $button)<a class="text-link" href="{{ adpdh_url($button['url']) }}">{{ $button['label'] }} <span aria-hidden="true">↗</span></a>@endforeach
+@foreach($section->buttons ?? [] as $button)<a class="text-link" href="{{ adpdh_url($button['url']) }}">{{ adpdh_label($button['label']) }} <span aria-hidden="true"><x-icon name="arrow-up-right" /></span></a>@endforeach

@@ -13,6 +13,6 @@
 </section>
 @php($activeNetworks = collect($networks)->filter(fn($label, $key) => ($settings['adpdh.success.social.'.$key.'.enabled'] ?? '0') === '1' && preg_match('~^https?://~i', $settings['adpdh.success.social.'.$key.'.url'] ?? '')))
 @if($activeNetworks->isNotEmpty())
-<section class="container success-social" aria-labelledby="social-title"><p class="eyebrow">RESTONS EN CONTACT</p><h2 id="social-title">Retrouvez-nous sur les réseaux sociaux</h2><nav aria-label="Réseaux sociaux ADPDH">@foreach($activeNetworks as $key => $label)<a href="{{ $settings['adpdh.success.social.'.$key.'.url'] }}" target="_blank" rel="noopener noreferrer" aria-label="ADPDH sur {{ $label }} (nouvel onglet)"><x-social-icon :network="$key" /><span>{{ $label }}</span> <span class="social-arrow" aria-hidden="true">↗</span></a>@endforeach</nav></section>
+<section class="container success-social" aria-labelledby="social-title"><p class="eyebrow">RESTONS EN CONTACT</p><h2 id="social-title">Retrouvez-nous sur les réseaux sociaux</h2><nav aria-label="Réseaux sociaux ADPDH">@foreach($activeNetworks as $key => $label)<a href="{{ $settings['adpdh.success.social.'.$key.'.url'] }}" target="_blank" rel="noopener noreferrer" aria-label="ADPDH sur {{ $label }} (nouvel onglet)"><x-social-icon :network="$key" /><span>{{ $label }}</span> <span class="social-arrow" aria-hidden="true"><x-icon name="arrow-up-right" /></span></a>@endforeach</nav></section>
 @endif
 @endsection

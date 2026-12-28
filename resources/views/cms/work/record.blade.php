@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ $kind === 'axis' ? route('admin.cms.work.pillars.edit', $pillar) : route('admin.cms.work') }}">← {{ $kind === 'axis' ? $pillar->title : 'Piliers' }}</a>
+<a href="{{ $kind === 'axis' ? route('admin.cms.work.pillars.edit', $pillar) : route('admin.cms.work') }}"><x-icon name="arrow-left" /> {{ $kind === 'axis' ? $pillar->title : 'Piliers' }}</a>
 <h1 class="h3 mt-3">{{ $record->exists ? 'Modifier' : 'Ajouter' }} {{ $kind === 'pillar' ? 'un pilier' : 'un axe d’intervention' }}</h1>
 @include('cms.work.feedback')
 @php($action = $kind === 'pillar' ? ($record->exists ? route('admin.cms.work.pillars.update', $record) : route('admin.cms.work.pillars.store')) : ($record->exists ? route('admin.cms.work.axes.update', [$pillar, $record]) : route('admin.cms.work.axes.store', $pillar)))

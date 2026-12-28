@@ -2,7 +2,7 @@
 <h1 class="h3">Que faisons-nous — piliers et axes</h1>
 @include('cms.work.feedback')
 <p>Personnalisez la présentation, puis gérez les piliers et leurs axes d’intervention. Le nombre de piliers et d’axes est libre.</p>
-<a class="btn btn-outline-primary mb-4" href="{{ route('work') }}" target="_blank" rel="noopener">Voir la page ↗</a>
+<a class="btn btn-outline-primary mb-4" href="{{ route('work') }}" target="_blank" rel="noopener">Voir la page <x-icon name="arrow-up-right" /></a>
 <h2 class="h4">Textes de la page</h2>
 <div class="row g-3 mb-4">@foreach($page->sections as $section)<div class="col-md-6"><div class="card card-body"><h3 class="h5">{{ $section->key === 'hero' ? 'Présentation de la page' : 'Des actions complémentaires' }}</h3><p>{{ $section->is_visible ? 'Visible' : 'Masquée' }}</p><a class="btn btn-outline-primary" href="{{ route('admin.cms.work.section', $section) }}">Modifier les textes et boutons</a></div></div>@endforeach</div>
 <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><h2 class="h4">Piliers</h2><a class="btn btn-primary" href="{{ route('admin.cms.work.pillars.create') }}">+ Ajouter un pilier</a></div>

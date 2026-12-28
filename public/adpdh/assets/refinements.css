@@ -78,3 +78,12 @@ h1 em,h2 em,.identity-bottom em{font-style:normal;font-weight:inherit}
  #main-nav>a{padding:12px 0}
  #main-nav .button{margin-top:10px}
 }
+
+/* Icônes SVG (composant x-icon) */
+.topbar .icon{color:var(--green);margin-right:6px}
+.topbar a+a{margin-left:20px}
+.button>.icon,.text-link>.icon{transition:transform .25s var(--motion-ease)}
+.button:hover>.icon,.text-link:hover>.icon{transform:translateX(4px)}
+.text-link:has(>.icon-arrow-left){display:inline-flex;gap:10px}
+.text-link:hover>.icon-arrow-left{transform:translateX(-4px)}
+@media(prefers-reduced-motion:reduce){.button:hover>.icon,.text-link:hover>.icon{transform:none!important}}

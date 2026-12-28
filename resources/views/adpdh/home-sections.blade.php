@@ -119,7 +119,7 @@
                                         <p>{{ \Illuminate\Support\Str::limit($item->description, 180) }}</p>
                                     @endif
                                     <a class="text-link" href="{{ $activityUrl }}">Découvrir l’activité <span
-                                            aria-hidden="true">→</span></a>
+                                            aria-hidden="true"><x-icon name="arrow-right" /></span></a>
                                 </div>
                             </article>
                         @elseif($item instanceof \App\Models\Post)
@@ -139,7 +139,7 @@
                                         <p>{{ \Illuminate\Support\Str::limit($item->excerpt, 180) }}</p>
                                     @endif
                                     <a class="text-link" href="{{ $newsUrl }}">Lire l’actualité <span
-                                            aria-hidden="true">→</span></a>
+                                            aria-hidden="true"><x-icon name="arrow-right" /></span></a>
                                 </div>
                             </article>
                         @elseif($section->key === 'temoignages')
@@ -164,7 +164,7 @@
                                 <div class="home-item-copy {{ $section->key === 'actualites' ? 'news-copy' : '' }}">
                                     @if ($section->key === 'piliers')
                                         <span class="pillar-number">{{ sprintf('%02d', $loop->iteration) }} <span
-                                                aria-hidden="true">↗</span></span>
+                                                aria-hidden="true"><x-icon name="arrow-up-right" /></span></span>
                                     @endif
 
                                     @if ($item->subtitle)
@@ -194,10 +194,10 @@
                     @if ($items->count() > 1)
                         <div class="testimonial-controls" hidden>
                             <button type="button" data-previous aria-label="Témoignage précédent"
-                                aria-controls="home-testimonial-track">←</button>
+                                aria-controls="home-testimonial-track"><x-icon name="arrow-left" /></button>
                             <span data-position aria-live="polite" aria-atomic="true">1 / {{ $items->count() }}</span>
                             <button type="button" data-next aria-label="Témoignage suivant"
-                                aria-controls="home-testimonial-track">→</button>
+                                aria-controls="home-testimonial-track"><x-icon name="arrow-right" /></button>
                         </div>
                     @endif
                     </div>
@@ -209,12 +209,12 @@
                 @if (in_array($section->key, ['activites', 'actualites']))
                     <a class="button home-collection-link"
                         href="{{ $section->key === 'activites' ? route('activities') : route('news') }}">{{ $section->key === 'activites' ? 'Voir toutes les activités' : 'Voir toutes les actualités' }}
-                        <span aria-hidden="true">↗</span></a>
+                        <span aria-hidden="true"><x-icon name="arrow-up-right" /></span></a>
                 @else
                     @foreach ($section->buttons ?? [] as $button)
                         <a class="{{ in_array($section->key, ['hero', 'soutenir', 'partenariat']) ? 'button button-green' : 'text-link' }}"
-                            href="{{ adpdh_url($button['url']) }}">{{ $button['label'] }}
-                            <span aria-hidden="true">↗</span></a>
+                            href="{{ adpdh_url($button['url']) }}">{{ adpdh_label($button['label']) }}
+                            <span aria-hidden="true"><x-icon name="arrow-up-right" /></span></a>
                     @endforeach
                 @endif
 

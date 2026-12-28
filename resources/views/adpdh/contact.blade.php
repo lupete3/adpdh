@@ -11,11 +11,11 @@
     <aside class="contact-details">
         <h2>Nous retrouver</h2>
         <x-contact-addresses :value="$settings['adpdh.contact.address'] ?? null" />
-        <h3>Nous écrire</h3><a href="mailto:contact@adpdh.org">contact@adpdh.org ↗</a>
+        <h3>Nous écrire</h3><a href="mailto:contact@adpdh.org">contact@adpdh.org</a>
         @if($settings['adpdh.contact.phone'] ?? null)
             <h3>Nous appeler</h3><a href="tel:{{ preg_replace('/[^+0-9]/', '', $settings['adpdh.contact.phone']) }}">{{ $settings['adpdh.contact.phone'] }}</a>
         @endif
-        <div class="contact-purpose"><h3>Un projet de collaboration ?</h3><p>Découvrez les différentes formes de soutien.</p><a class="text-link" href="{{ route('partnership') }}">Devenir partenaire →</a></div>
+        <div class="contact-purpose"><h3>Un projet de collaboration ?</h3><p>Découvrez les différentes formes de soutien.</p><a class="text-link" href="{{ route('partnership') }}">Devenir partenaire <x-icon name="arrow-right" /></a></div>
     </aside>
     <div class="contact-form-panel">
         <h2>Votre message</h2>
@@ -34,7 +34,7 @@
             <label for="contact-message">Message <span class="required-mark" aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows="7" required minlength="10" maxlength="5000" @error('message') aria-invalid="true" @enderror>{{ old('message') }}</textarea>
             <p class="source-note">Les informations saisies sont transmises à l’équipe ADPDH pour répondre à votre demande.</p>
             <a class="text-link form-privacy" href="{{ asset('adpdh/mentions-legales.html') }}#confidentialite">Consulter les informations de confidentialité</a>
-            <div><button type="submit" class="button">Envoyer le message →</button></div>
+            <div><button type="submit" class="button">Envoyer le message <x-icon name="arrow-right" /></button></div>
         </form>
     </div>
 </section>

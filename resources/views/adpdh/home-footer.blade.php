@@ -8,5 +8,5 @@
 </div>
 @endforeach
 
-</div><div class="container footer-bottom"><span>© <span id="year">{{ date('Y') }}</span> {{ $footer->title }}. Tous droits réservés.</span><span>{{ $footer->title_accent }}</span><a href="#contenu">Retour en haut ↑</a></div></footer>
+</div><div class="container footer-bottom"><span>© <span id="year">{{ date('Y') }}</span> {{ $footer->title }}. Tous droits réservés.</span><span>{{ $footer->title_accent }}</span><a href="#contenu">Retour en haut <x-icon name="arrow-up" /></a></div></footer>
 @endif

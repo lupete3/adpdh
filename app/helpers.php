@@ -27,6 +27,17 @@ if (!function_exists('adpdh_url')) {
     }
 }
 
+if (!function_exists('adpdh_label')) {
+    /**
+     * Libellé saisi dans l'admin, sans flèche Unicode au début ni à la fin :
+     * iOS peut l'afficher en emoji, et la vue ajoute déjà l'icône SVG.
+     */
+    function adpdh_label(?string $label): string
+    {
+        return preg_replace('/^[\s\x{2190}-\x{21FF}\x{27A1}\x{2B05}-\x{2B07}\x{FE0E}\x{FE0F}]+|[\s\x{2190}-\x{21FF}\x{27A1}\x{2B05}-\x{2B07}\x{FE0E}\x{FE0F}]+$/u', '', $label ?? '') ?? (string) $label;
+    }
+}
+
 if (!function_exists('media_url')) {
     /**
      * Resolve a media path to a public URL.

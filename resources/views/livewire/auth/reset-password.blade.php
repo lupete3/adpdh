@@ -68,7 +68,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 @endsection
 
 <div>
-    <h4 class="mb-1">{{ __('Réinitialiser le mot de passe') }} 🔑</h4>
+    <h4 class="mb-1">{{ __('Réinitialiser le mot de passe') }}</h4>
     <p class="mb-6">{{ __('Votre nouveau mot de passe doit être différent des mots de passe précédemment utilisés') }}</p>
 
     <!-- Session Status -->
