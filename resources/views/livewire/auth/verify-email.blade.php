@@ -41,7 +41,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 @endsection
 
 <div>
-    <h4 class="mb-1">{{ __('Vérifiez votre e-mail') }} 📧</h4>
+    <h4 class="mb-1">{{ __('Vérifiez votre e-mail') }}</h4>
     <p class="mb-6">{{ __('Veuillez vérifier votre adresse e-mail en cliquant sur le lien que nous venons de vous envoyer.') }}</p>
 
     @if (session('status') == 'verification-link-sent')

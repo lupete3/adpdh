@@ -48,7 +48,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 @endsection
 
 <div>
-    <h4 class="mb-1">{{ __('L\'aventure commence ici') }} 🚀</h4>
+    <h4 class="mb-1">{{ __('L\'aventure commence ici') }}</h4>
     <p class="mb-6">{{ __('Rendez la gestion de votre application simple et amusante !') }}</p>
 
     <!-- Session Status -->

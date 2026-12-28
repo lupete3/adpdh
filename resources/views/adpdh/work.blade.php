@@ -7,7 +7,7 @@
     <link rel="canonical" href="{{ route('work') }}">
     <link rel="icon" href="{{ asset('adpdh/assets/favicon.png') }}">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/adpdh.css') }}">
-    <link rel="stylesheet" href="{{ asset('adpdh/assets/refinements.css') }}">
+    <link rel="stylesheet" href="{{ asset('adpdh/assets/refinements.css') }}?v={{ filemtime(public_path('adpdh/assets/refinements.css')) }}">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/pages.css') }}?v=13">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/cms-home.css') }}?v={{ filemtime(public_path('adpdh/assets/cms-home.css')) }}">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/cms-work.css') }}?v=1">
@@ -26,7 +26,7 @@
     @if($section->introduction)<p class="work-copy">{{ $text($section->introduction) }}</p>@endif
     @foreach($section->body['blocks'] ?? [] as $block)<p class="work-copy">{{ $text($block['text'] ?? '') }}</p>@endforeach
     @include('adpdh.about-image')
-    @foreach($section->buttons ?? [] as $button)<a class="text-link" href="{{ adpdh_url($button['url']) }}">{{ $button['label'] }} ↗</a>@endforeach
+    @foreach($section->buttons ?? [] as $button)<a class="text-link" href="{{ adpdh_url($button['url']) }}">{{ adpdh_label($button['label']) }} <x-icon name="arrow-up-right" /></a>@endforeach
 </section>
 @endif
 @if($pillars->isNotEmpty())
@@ -54,7 +54,7 @@
     @if($section->introduction)<p class="work-copy">{{ $text($section->introduction) }}</p>@endif
     @foreach($section->body['blocks'] ?? [] as $block)<p class="work-copy">{{ $text($block['text'] ?? '') }}</p>@endforeach
     @include('adpdh.about-image')
-    @foreach($section->buttons ?? [] as $button)<a class="button" href="{{ adpdh_url($button['url']) }}">{{ $button['label'] }} <span aria-hidden="true">→</span></a>@endforeach
+    @foreach($section->buttons ?? [] as $button)<a class="button" href="{{ adpdh_url($button['url']) }}">{{ adpdh_label($button['label']) }} <span aria-hidden="true"><x-icon name="arrow-right" /></span></a>@endforeach
 </section>
 @endif
 </main>

@@ -6,9 +6,9 @@
 <section class="section container partnership-intro"><div><p class="eyebrow">{{ $titles['text-14'] ?? 'CONSTRUISONS UN PARTENARIAT' }}</p><h2>{{ $titles['text-9'] ?? 'Parlons de votre engagement.' }}<br><em>{{ $titles['text-10'] ?? 'Ensemble, concrétisons-le.' }}</em></h2><p>{{ $copy['contact_text'] }}</p>
 @php($email = $settings['adpdh.partnership.email'] ?? $settings['adpdh.contact.email'] ?? 'contact@adpdh.org')
 @php($phone = $settings['adpdh.partnership.phone'] ?? $settings['adpdh.contact.phone'] ?? '')
-<a class="button" href="mailto:{{ $email }}?subject=Partenariat%20avec%20ADPDH">Écrire à l’équipe partenariat ↗</a>@if($phone)<p><a class="text-link" href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}">{{ $phone }}</a></p>@endif</div>
+<a class="button" href="mailto:{{ $email }}?subject=Partenariat%20avec%20ADPDH">Écrire à l’équipe partenariat <x-icon name="arrow-up-right" /></a>@if($phone)<p><a class="text-link" href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}">{{ $phone }}</a></p>@endif</div>
 <aside class="support-panel"><p class="eyebrow">{{ $titles['text-15'] ?? 'MIEUX NOUS CONNAÎTRE' }}</p><h3>{{ $titles['text-11'] ?? 'Notre présentation' }}</h3><p>{{ $copy['document_text'] }}</p>
-@if($pdfAvailable)<p><a class="button" href="{{ route('partnership.download') }}">Télécharger la présentation (PDF) ↓</a></p>@endif
-<a class="text-link" href="{{ route('organization') }}">Lire notre présentation →</a></aside></section>
-<section class="container cross-action"><p class="eyebrow">{{ $titles['text-16'] ?? 'SOUTENIR NOS ACTIONS' }}</p><h2>{{ $titles['text-12'] ?? 'Chaque contribution compte.' }}</h2><p>{{ $copy['donation_text'] }}</p><a class="text-link" href="{{ adpdh_url('faire-un-don.html') }}">Faire un don →</a></section>
+@if($pdfAvailable)<p><a class="button" href="{{ route('partnership.download') }}">Télécharger la présentation (PDF) <x-icon name="download" /></a></p>@endif
+<a class="text-link" href="{{ route('organization') }}">Lire notre présentation <x-icon name="arrow-right" /></a></aside></section>
+<section class="container cross-action"><p class="eyebrow">{{ $titles['text-16'] ?? 'SOUTENIR NOS ACTIONS' }}</p><h2>{{ $titles['text-12'] ?? 'Chaque contribution compte.' }}</h2><p>{{ $copy['donation_text'] }}</p><a class="text-link" href="{{ adpdh_url('faire-un-don.html') }}">Faire un don <x-icon name="arrow-right" /></a></section>
 @endsection

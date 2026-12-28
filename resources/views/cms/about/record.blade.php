@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ route('admin.cms.about.section', $section) }}">← {{ $label }}</a>
+<a href="{{ route('admin.cms.about.section', $section) }}"><x-icon name="arrow-left" /> {{ $label }}</a>
 <h1 class="h3 mt-3">{{ $record->exists ? 'Modifier' : 'Ajouter' }} {{ $kind === 'equipe' ? 'un membre' : 'un élément' }}</h1>
 @if($errors->any())<div class="alert alert-danger" role="alert"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 <form class="card card-body" method="post" enctype="multipart/form-data" action="{{ $record->exists ? route('admin.cms.about.update', [$kind, $record->id]) : route('admin.cms.about.store', $kind) }}">

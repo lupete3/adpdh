@@ -14,7 +14,7 @@
 @if($activity->category)<p class="eyebrow">{{ $activity->category }}</p>@endif
 <h3><a href="{{ route('activities.show', $activity->slug) }}">{{ $activity->title }}</a></h3><p>{{ Str::limit($activity->description, 180) }}</p>
 @if($activity->location)<p class="activity-zone">{{ $activity->location }}</p>@endif
-<a class="text-link" href="{{ route('activities.show', $activity->slug) }}">Découvrir l’activité <span aria-hidden="true">→</span></a></div></article>
+<a class="text-link" href="{{ route('activities.show', $activity->slug) }}">Découvrir l’activité <span aria-hidden="true"><x-icon name="arrow-right" /></span></a></div></article>
 @empty<p class="activities-empty">Nos prochaines activités seront présentées ici. Revenez bientôt découvrir nos actions sur le terrain.</p>@endforelse
 </div>
 @include('adpdh.activity-pagination', ['paginator' => $activities])

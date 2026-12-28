@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ route('admin.cms.resources') }}">← Toutes les ressources</a>
+<a href="{{ route('admin.cms.resources') }}"><x-icon name="arrow-left" /> Toutes les ressources</a>
 <h1 class="h3 my-3">{{ $resource->exists ? 'Modifier la ressource' : 'Ajouter une ressource' }}</h1>
 @include('cms.work.feedback')
 @if($resource->is_demo)<p class="alert alert-warning">Cette démonstration reste masquée. Créez une nouvelle ressource pour publier un document réel.</p>@endif
