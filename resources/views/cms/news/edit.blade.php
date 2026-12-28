@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ route('admin.cms.news') }}">← Toutes les actualités</a>
+<a href="{{ route('admin.cms.news') }}"><x-icon name="arrow-left" /> Toutes les actualités</a>
 <h1 class="h3 my-3">{{ $post->exists ? 'Modifier l’actualité' : 'Ajouter une actualité' }}</h1>
 @include('cms.work.feedback')
 @if($post->is_demo)<p class="alert alert-warning">Cet article de démonstration reste masqué sur le site. Créez une nouvelle actualité pour publier un événement réel.</p>@endif

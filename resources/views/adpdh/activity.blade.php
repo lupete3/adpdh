@@ -15,6 +15,6 @@
 </div>
 @php($photos = ($activity->gallery?->items ?? collect())->filter(fn($item) => $item->media?->isPubliclyAvailable()))
 @if($photos->isNotEmpty())<section class="activity-gallery" aria-labelledby="gallery-title"><p class="eyebrow">EN IMAGES</p><h2 id="gallery-title">L’activité en images</h2><div class="activity-gallery-grid">@foreach($photos as $photo)<figure><a href="{{ $photo->media->publicUrl() }}" target="_blank" rel="noopener" aria-label="Agrandir l’image : {{ $photo->alt ?: $activity->title }}"><img src="{{ $photo->media->publicUrl() }}" alt="{{ $photo->alt ?: $photo->media->alt ?: $activity->title }}" width="720" height="480" loading="lazy"></a>@if($photo->caption)<figcaption>{{ $photo->caption }}</figcaption>@endif</figure>@endforeach</div></section>@endif
-<a class="text-link activity-back" href="{{ route('activities') }}">← Toutes nos activités</a>
+<a class="text-link activity-back" href="{{ route('activities') }}"><x-icon name="arrow-left" /> Toutes nos activités</a>
 </article>
 @endsection

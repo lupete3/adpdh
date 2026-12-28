@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ route('admin.cms.media.index') }}">← Médiathèque</a><h1 class="h3 mt-3 text-break">{{ $asset->name }}</h1>
+<a href="{{ route('admin.cms.media.index') }}"><x-icon name="arrow-left" /> Médiathèque</a><h1 class="h3 mt-3 text-break">{{ $asset->name }}</h1>
 @include('cms.work.feedback')
 <div class="row g-4"><div class="col-lg-7">
 @if($asset->publicUrl())<a href="{{ $asset->publicUrl() }}" target="_blank" rel="noopener"><img class="img-fluid rounded" src="{{ $asset->publicUrl() }}" alt="{{ $asset->alt }}" style="max-height:550px;object-fit:contain"></a><p class="mt-2">Cliquez sur l’image pour l’ouvrir en grand.</p>@else<p>Cette image est indisponible ou non autorisée à la diffusion.</p>@endif

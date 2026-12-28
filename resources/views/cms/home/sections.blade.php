@@ -1,7 +1,7 @@
 <x-layouts.app>
 <h1 class="h3">Accueil — gestion par section</h1>
 <p>Pour chaque section, personnalisez sa présentation puis gérez séparément les éléments qu’elle affiche.</p>
-<a class="btn btn-outline-primary mb-4" href="{{ route('home') }}" target="_blank" rel="noopener">Voir l’accueil ↗</a>
+<a class="btn btn-outline-primary mb-4" href="{{ route('home') }}" target="_blank" rel="noopener">Voir l’accueil <x-icon name="arrow-up-right" /></a>
 @if(session('status'))<p class="alert alert-success" role="status">{{ session('status') }}</p>
 @endif
 

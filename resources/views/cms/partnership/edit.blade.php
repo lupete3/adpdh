@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ route('admin.cms.partnership') }}">← Devenir partenaire</a><h1 class="h3 my-3">{{ $reason->exists ? 'Modifier' : 'Ajouter' }} une raison / forme de partenariat</h1>@include('cms.work.feedback')
+<a href="{{ route('admin.cms.partnership') }}"><x-icon name="arrow-left" /> Devenir partenaire</a><h1 class="h3 my-3">{{ $reason->exists ? 'Modifier' : 'Ajouter' }} une raison / forme de partenariat</h1>@include('cms.work.feedback')
 <form class="card card-body" method="post" action="{{ $reason->exists ? route('admin.cms.partnership.update', $reason) : route('admin.cms.partnership.store') }}">@csrf
 @if($reason->exists) @method('PUT')<input type="hidden" name="revision" value="{{ old('revision', \App\Http\Controllers\CmsWorkController::revision($reason)) }}">@endif
 <label for="title" class="form-label">Titre</label><input class="form-control mb-3" id="title" name="title" value="{{ old('title', $reason->title) }}" maxlength="255" required>

@@ -11,5 +11,5 @@
 @endforeach
 </div></section>
 @else<section class="container section"><p>Les indicateurs seront affichés ici dès leur publication.</p></section>@endif
-<section class="container about-cta"><div><p class="eyebrow">{{ $titles['text-23'] ?? 'AU-DELÀ DES CHIFFRES' }}</p><h2>{{ $titles['text-17'] ?? 'Des histoires humaines.' }}<br><em>{{ $titles['text-18'] ?? 'Des parcours qui évoluent.' }}</em></h2></div><a class="button button-green" href="{{ route('success') }}">Nos succès et témoignages →</a></section>
+<section class="container about-cta"><div><p class="eyebrow">{{ $titles['text-23'] ?? 'AU-DELÀ DES CHIFFRES' }}</p><h2>{{ $titles['text-17'] ?? 'Des histoires humaines.' }}<br><em>{{ $titles['text-18'] ?? 'Des parcours qui évoluent.' }}</em></h2></div><a class="button button-green" href="{{ route('success') }}">Nos succès et témoignages <x-icon name="arrow-right" /></a></section>
 @endsection

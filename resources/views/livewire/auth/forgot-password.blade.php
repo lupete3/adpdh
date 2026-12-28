@@ -31,7 +31,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 @endsection
 
 <div>
-    <h4 class="mb-1">{{ __('Mot de passe oublié ?') }} 🔒</h4>
+    <h4 class="mb-1">{{ __('Mot de passe oublié ?') }}</h4>
     <p class="mb-6">{{ __('Saisissez votre e-mail et nous vous enverrons des instructions pour réinitialiser votre mot de passe') }}</p>
 
     <!-- Session Status -->

@@ -8,7 +8,7 @@
   <title>{{ $page->seo_title }}</title>
   <link rel="icon" href="{{ asset('adpdh/assets/favicon.png') }}">
   <link rel="stylesheet" href="{{ asset('adpdh/assets/adpdh.css') }}">
-  <link rel="stylesheet" href="{{ asset('adpdh/assets/refinements.css') }}">
+  <link rel="stylesheet" href="{{ asset('adpdh/assets/refinements.css') }}?v={{ filemtime(public_path('adpdh/assets/refinements.css')) }}">
   <link rel="stylesheet" href="{{ asset('adpdh/assets/pages.css') }}?v=13">
   <script src="{{ asset('adpdh/assets/adpdh.js') }}?v=11" defer></script>
 <link rel="stylesheet" href="{{ asset('adpdh/assets/cms-home.css') }}?v={{ filemtime(public_path('adpdh/assets/cms-home.css')) }}">

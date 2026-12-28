@@ -3,7 +3,7 @@
 @if(session('status'))<p class="alert alert-success" role="status">{{ session('status') }}</p>@endif
 @if($errors->any())<div class="alert alert-danger" role="alert"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 <p>Modifiez les textes de la page, puis ajoutez, retirez, masquez ou réordonnez les éléments des listes.</p>
-<a class="btn btn-outline-primary mb-4" href="{{ route('organization') }}" target="_blank" rel="noopener">Voir la page ↗</a>
+<a class="btn btn-outline-primary mb-4" href="{{ route('organization') }}" target="_blank" rel="noopener">Voir la page <x-icon name="arrow-up-right" /></a>
 <div class="card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Section</th><th>Affichage</th><th>Gestion</th></tr></thead><tbody>
 @foreach($page->sections as $section)
 <tr><th>{{ $labels[$section->key] ?? $section->label }}</th><td>{{ $section->is_visible ? 'Visible' : 'Masquée' }}</td><td><a class="btn btn-primary btn-sm" href="{{ route('admin.cms.about.section', $section) }}">Modifier</a></td></tr>

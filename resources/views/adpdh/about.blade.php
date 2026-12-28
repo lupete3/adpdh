@@ -6,7 +6,7 @@
     <link rel="canonical" href="{{ route('organization') }}">
     <link rel="icon" href="{{ asset('adpdh/assets/favicon.png') }}">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/adpdh.css') }}">
-    <link rel="stylesheet" href="{{ asset('adpdh/assets/refinements.css') }}">
+    <link rel="stylesheet" href="{{ asset('adpdh/assets/refinements.css') }}?v={{ filemtime(public_path('adpdh/assets/refinements.css')) }}">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/pages.css') }}?v=13">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/cms-home.css') }}?v={{ filemtime(public_path('adpdh/assets/cms-home.css')) }}">
     <link rel="stylesheet" href="{{ asset('adpdh/assets/cms-about.css') }}?v=4">
@@ -107,7 +107,7 @@
             @include('adpdh.about-image')
         </div>
         @foreach($section->buttons ?? [] as $button)
-            <a @class(['button', 'button-green']) href="{{ adpdh_url($button['url']) }}">{{ $button['label'] }} <span aria-hidden="true">↗</span></a>
+            <a @class(['button', 'button-green']) href="{{ adpdh_url($button['url']) }}">{{ adpdh_label($button['label']) }} <span aria-hidden="true"><x-icon name="arrow-up-right" /></span></a>
         @endforeach
     </section>
 @endif

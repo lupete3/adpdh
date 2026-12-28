@@ -1,8 +1,8 @@
 <x-layouts.app>
 @php($isLegal = $section->page->key === 'qui-sommes-nous' && $section->key === 'statut')
 @php($isTestimonial = $section->key === 'temoignages')
-@if($isTestimonial)<a href="{{ route('admin.cms.success') }}">← Nos succès et témoignages</a><p>Les témoignages visibles apparaissent sur l’accueil et sur la page Nos succès, sans lien de détail.</p>@endif
-<a href="{{ route('admin.cms.sections.edit',$section) }}">← Données de la section</a><h1 class="h3 mt-3">{{ $content->exists?'Modifier un élément':'Ajouter un élément' }}</h1><p>{{ $section->label }}</p>
+@if($isTestimonial)<a href="{{ route('admin.cms.success') }}"><x-icon name="arrow-left" /> Nos succès et témoignages</a><p>Les témoignages visibles apparaissent sur l’accueil et sur la page Nos succès, sans lien de détail.</p>@endif
+<a href="{{ route('admin.cms.sections.edit',$section) }}"><x-icon name="arrow-left" /> Données de la section</a><h1 class="h3 mt-3">{{ $content->exists?'Modifier un élément':'Ajouter un élément' }}</h1><p>{{ $section->label }}</p>
 @if($errors->any())<div class="alert alert-danger" role="alert"><ul>
 @foreach($errors->all() as $error)<li>{{ $error }}</li>
 @endforeach

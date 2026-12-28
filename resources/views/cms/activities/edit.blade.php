@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ route('admin.cms.activities') }}">← Toutes les activités</a>
+<a href="{{ route('admin.cms.activities') }}"><x-icon name="arrow-left" /> Toutes les activités</a>
 <h1 class="h3 my-3">{{ $activity->exists ? 'Modifier l’activité' : 'Ajouter une activité' }}</h1>
 @include('cms.work.feedback')
 <form method="post" enctype="multipart/form-data" action="{{ $activity->exists ? route('admin.cms.activities.update', $activity) : route('admin.cms.activities.store') }}" class="card card-body" id="activity-form">

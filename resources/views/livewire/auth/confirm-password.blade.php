@@ -41,7 +41,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 @endsection
 
 <div>
-    <h4 class="mb-1">{{ __('Vérification de sécurité') }} 🔐</h4>
+    <h4 class="mb-1">{{ __('Vérification de sécurité') }}</h4>
     <p class="mb-6">{{ __('Ceci est une zone sécurisée. Veuillez confirmer votre mot de passe avant de continuer.') }}</p>
 
     <!-- Session Status -->

@@ -1,5 +1,5 @@
 <x-layouts.app>
-<a href="{{ route('admin.cms.about') }}">← Qui sommes-nous</a>
+<a href="{{ route('admin.cms.about') }}"><x-icon name="arrow-left" /> Qui sommes-nous</a>
 <h1 class="h3 mt-3">{{ $label }}</h1>
 @if(session('status'))<p class="alert alert-success" role="status">{{ session('status') }}</p>@endif
 @if($errors->any())<div class="alert alert-danger" role="alert"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif

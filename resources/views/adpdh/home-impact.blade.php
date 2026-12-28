@@ -13,7 +13,7 @@
             @endforeach
             <div class="hero-buttons">
                 @foreach(($section->buttons ?? []) as $button)
-                    <a class="text-link light" href="{{ adpdh_url($button['url']) }}">{{ $button['label'] }} <span aria-hidden="true">↗</span></a>
+                    <a class="text-link light" href="{{ adpdh_url($button['url']) }}">{{ adpdh_label($button['label']) }} <span aria-hidden="true"><x-icon name="arrow-up-right" /></span></a>
                 @endforeach
             </div>
         </div>
